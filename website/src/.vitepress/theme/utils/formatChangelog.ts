@@ -45,8 +45,8 @@ export function formatChangelog(md: MarkdownIt, body: string | null | undefined,
     .replace(/\b([0-9a-f]{7,10})\b/gi, '[$1](https://github.com/komikku-app/komikku/commit/$1)')
     .replace(/--- Checksums ---/g, '')
     .replace(/<!-->/g, '')
-    .replace('https://github.com/komikku-app/komikku/releases', '/changelogs/')
     .replace(/https:\/\/github.com\/komikku-app\/komikku\/releases\/tag\/(.*)/g, '#$1')
+    .replace(/https:\/\/github\.com\/komikku-app\/komikku\/releases\/?/g, '/changelogs/')
     .trim()
 
   const withCallouts = convertCallouts(md, flavored, options)
